@@ -1,7 +1,6 @@
 /* =========================================================
    RESET PARTIEL
    ========================================================= */
-
 body {
   margin: 0;
   padding: 0;
@@ -38,6 +37,15 @@ a {
   /* TODO : certaines couleurs restent hardcodées */
 }
 
+:root { --white-color: #ffffff;}
+
+.card,
+.hero,
+.summary-card,
+.stat-card {
+  background: var(--white-color);
+}
+
 /* =========================================================
    HEADER
    ========================================================= */
@@ -69,14 +77,8 @@ a {
   font-weight: bold;
 }
 
-.main-nav a:hover {
-  text-decoration: underline;
-}
-
-/* duplication volontaire */
-.main-nav a:focus {
-  text-decoration: underline;
-}
+.main-nav a:hover,
+.main-nav a:focus {text-decoration: underline;}
 
 /* =========================================================
    CONTENU
@@ -95,7 +97,6 @@ a {
    ========================================================= */
 
 .hero {
-  background: white;
   padding: 25px;
   border-radius: var(--border-radius);
   margin-bottom: 40px;
@@ -113,7 +114,6 @@ a {
 }
 
 .card {
-  background: white;
   padding: 20px;
   border-radius: var(--border-radius);
   border: 1px solid #ddd;
@@ -189,7 +189,6 @@ a {
 }
 
 .stat-card {
-  background: white;
   padding: 20px;
   flex: 1;
   border-radius: var(--border-radius);
@@ -272,17 +271,20 @@ th {
   border-top: 8px solid gray;
 }
 
-.ticket-header {
+.ticket-header,
+.ticket-footer {
   display: flex;
   justify-content: space-between;
+}
+
+.ticket-header {
   margin-bottom: 15px;
 }
 
 .ticket-footer {
-  display: flex;
-  justify-content: space-between;
   margin-top: 20px;
 }
+
 
 .ticket-status {
   padding: 5px 10px;
@@ -325,7 +327,6 @@ th {
 }
 
 .summary-card {
-  background: white;
   padding: 20px;
   border-radius: var(--border-radius);
   text-align: center;
@@ -337,7 +338,6 @@ th {
 }
 
 .chart-placeholder {
-  background: white;
   border: 3px dashed #bbb;
   padding: 80px;
   text-align: center;
@@ -360,13 +360,11 @@ th {
 
 @media (max-width: 900px) {
 
-  .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .cards-grid 
   .tickets-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
 
 }
 
