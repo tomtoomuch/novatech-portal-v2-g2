@@ -140,6 +140,27 @@ function renderTickets(list) {
 
 function filterTickets() { 
 // TODO: Restaurer cette fonction, dont le contenu a manifestement été perdu, on ne sait où, on ne sait quand.
+  const statutSelect = document.querySelector("#status-filter");
+  const prioriteSelect = document.querySelector("#priority-filter");
+
+  if (!statutSelect || !prioriteSelect) {
+    return reportData;
+  }
+
+  const selectedStatus = statutSelect.value;
+  const selectedPriority = prioriteSelect.value;
+
+  return reportData.filter(function(item) {
+    const statusMatch =
+      selectedStatus === "all" ||
+      item.status === selectedStatus;
+
+    const priorityMatch =
+      selectedPriority === "all" ||
+      getPriorityClass(item.priority) === selectedPriority;
+
+    return statusMatch && priorityMatch;
+  });
 }
 
 function createReportCard(item) {
@@ -197,7 +218,8 @@ function filterReport() {
 }
 
 function initTicketsPage() {
-// TODO: Idem : Restaurer cette fonction 
+// TODO: Idem : Restaurer cette fonction
+
 }
 
 function initReportPage() {

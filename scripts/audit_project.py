@@ -141,11 +141,13 @@ def check_sensitive_content():
     issues_sensitive = []
     sensitive_keywords = ["password", "secret", "key", "token", "credentials"]
 
-    for html_file in DATA_DIR.glob("*.html"):
+    for html_file in WEB_DIR.glob("*.html"):
         with open(html_file, "r", encoding="utf-8") as f:
             content = f.read()
+            content_lower = content.lower()  # On convertit le contenu en minuscules pour une recherche insensible à la casse.
             for keyword in sensitive_keywords:
-                if keyword in content:
+                
+                if keyword in content_lower:
                     issues_sensitive.append(f"Mot-clé sensible '{keyword}' trouvé dans {html_file}")
 
     return issues_sensitive
